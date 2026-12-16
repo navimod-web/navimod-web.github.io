@@ -67,13 +67,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .tile .v{font-size:26px;font-weight:700;letter-spacing:-.02em}
-.kt{display:grid;grid-template-columns:minmax(0,1fr) 64px 56px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kt{display:grid;grid-template-columns:minmax(0,1fr) 54px 66px 78px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .kt:last-child{border:0}.kt .s{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kt .r,.kt .p{text-align:right;font-weight:600}
+.kt .r,.kt .p{text-align:right;font-weight:600}.drv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:#f7f8fb;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;cursor:pointer}.drv:hover{border-color:#c7cdf5;background:#f1f3fd}.drv .tk{font-weight:700;font-size:15px;width:62px}.drv .ttl{font-size:14px;line-height:1.35}.drv .v{font-weight:700;font-size:16px;text-align:right;white-space:nowrap}.drv .v small{display:block;font-size:10.5px;font-weight:500;color:var(--mut)}.pkg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.pk{border:1px solid var(--line);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:2px;min-width:0}.pk span{font-size:11.5px;color:var(--mut)}.pk b{font-size:13.5px;color:var(--ink,#111);line-height:1.25}.pk em{font-style:normal;font-size:17px;font-weight:700;margin-top:auto}@media (max-width:760px){.pkg{grid-template-columns:repeat(2,minmax(0,1fr))}}.kt .w{text-align:right;color:var(--mut)}.kth{font-size:11px;font-weight:600;color:var(--mut);letter-spacing:.02em;line-height:1.25;padding:10px 0 6px;align-items:end}.kth>div:not(:first-child){text-align:right}.kt>div:first-child>b{white-space:nowrap}@media (max-width:560px){.kt{grid-template-columns:minmax(0,1fr) 38px 52px 58px;gap:6px;font-size:13.5px}.kt .s{white-space:normal;overflow:visible;line-height:1.3;margin-top:2px}.kth{font-size:10.5px}}
 .ic{background:var(--navy);color:#e5ecf5;border:0}
 .ic .lbl{color:#5eead4}
-.lim{display:grid;grid-template-columns:minmax(0,1fr) auto 22px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
-.lim:last-child{border:0}
+.lim{display:grid;grid-template-columns:minmax(0,1fr) 84px 104px 44px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.lim:last-child{border:0}.lim>.num,.lim>.rf,.lim>span{text-align:right}.lim>.rf{color:var(--mut);white-space:nowrap}.ef{display:none}.efh{display:none}.efr{display:inline}.limh{font-size:11px;font-weight:600;color:var(--mut);letter-spacing:.02em;padding:4px 0 6px}.limh>div:not(:first-child){text-align:right}.ipc{position:relative;cursor:help;border-bottom:1px dotted #9ca3af;outline:none}.ipc .tip{display:none;position:absolute;left:0;bottom:calc(100% + 8px);z-index:20;width:250px;max-width:70vw;padding:9px 11px;border-radius:8px;background:#0b1430;color:#fff;font-size:12.5px;font-weight:400;line-height:1.45;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.18);white-space:normal}.rf .ipc .tip{left:auto;right:0}.ipc:hover .tip,.ipc:focus .tip{display:block}@media (max-width:560px){.lim{grid-template-columns:minmax(0,1fr) 58px 62px 36px;gap:6px;font-size:13.5px}.limh{font-size:10.5px}.ef{display:none}.efh{display:inline}.efr{display:none}}
 .ok{color:var(--teal);font-weight:700}.no{color:var(--neg);font-weight:700}
 .fnd{padding:8px 0 8px 14px;border-left:3px solid var(--teal);margin:8px 0;font-size:14.5px}
 .hb{display:grid;grid-template-columns:110px 1fr 40px;gap:8px;align-items:center;font-size:13px;padding:3px 0}
@@ -144,10 +144,10 @@ details.kod summary::-webkit-details-marker{display:none}details.kod summary:bef
 <header class="hx"><div class="hx-w">
  <nav class="hx-nav"><b>Navimod</b><span class="sep">/</span><span class="cur">Portfolio Watch</span></nav>
  <p class="hx-eb"><span lang="en">Portfolio Watch</span> · pilot hafta 4–10 Aralık</p>
- <h2 class="hx-h">Portföyünüz bugün <i>neden</i> hareket etti?</h2>
- <p class="hx-lead">Gün sonunda portföy getirisi piyasa, sektör ve şirket paylarına ayrılır; günü en çok etkileyen hisselerin nedeni açıklanır. Periyodik değerlendirme, portföyün hedef profile uygunluğunu gösterir.</p>
+ <h2 class="hx-h">Portföyünüzün hareketinin <i>nedenini</i> kısa ve net anlatır.</h2>
+ <p class="hx-lead">Gün sonunda portföy getirisi piyasa, sektör ve şirket paylarına ayrılır; portföydeki hisselerin fiyat hareketlerinin nedenleri açıklanır. Periyodik değerlendirme, portföyün hedef profile uygunluğunu gösterir.</p>
  <p class="hx-lead2">Hazır portföylerle başlayın ya da kendi portföyünüzü kurun · Portföy hiçbir yere gönderilmez</p>
- <div class="hx-kpi" style="grid-template-columns:repeat(3,1fr)"><div><small>Pilot hafta</small><b>5</b><span>işlem günü</span></div><div><small>Hisse havuzu</small><b>S&amp;P 100</b><span>hazır ya da kendi portföyünüz</span></div><div><small>Hazır portföy</small><b>4</b><span>kurgusal örnek</span></div></div>
+ <div class="hx-kpi" style="grid-template-columns:repeat(3,1fr)"><div><small>Pilot hafta</small><b>5</b><span>işlem günü</span></div><div><small>Hisse havuzu</small><b>S&amp;P 100</b><span>ABD'nin en büyük 100 şirketi</span></div><div><small>Hazır portföy</small><b>4</b><span>kurgusal örnek</span></div></div>
 </div></header>
 <div class="ekr">
  <section id="e1"><p class="cap">1 · Gün ve portföy</p><div class="tel sec3"><div>
@@ -175,15 +175,15 @@ details.kod summary::-webkit-details-marker{display:none}details.kod summary:bef
   <p class="lbl" id="gsLbl"></p>
   <h1 id="baslik"></h1>
   <div class="tiles" id="tiles"></div>
-  <div class="card"><p class="lbl">Portföyünüz neden hareket etti?</p>
+  <div class="card"><p class="lbl">Hareketin kaynakları</p>
    <div id="ayrMetin" style="font-size:15.5px"></div>
    <div id="ayrBar" style="margin-top:8px"></div>
-   <div id="nebel" style="font-size:15.5px;margin-top:10px"></div>
+   <div id="nebel" style="margin-top:16px"></div>
    <div class="small" id="piyasa" style="margin-top:8px"></div></div>
-  <div class="card"><div class="row"><p class="lbl" style="margin:0">Portföye katkı</p><p class="lbl" style="margin:0">Puan</p></div>
-   <div class="small" style="margin:2px 0 2px">Nedenini görmek için bir hisseye dokunun.</div><div id="katki"></div>
+  <div class="card"><div class="row"><p class="lbl" style="margin:0">Portföye katkı</p></div>
+   <div class="small" style="margin:2px 0 2px">Nedenini görmek için bir hisseye dokunun.</div><div class="kt kth"><div>Hisse</div><div>Ağırlık</div><div>Fiyat değişimi</div><div>Ağırlıklı katkı (puan)</div></div><div id="katki"></div>
    <button id="tumu" class="btn" style="margin-top:8px;width:100%">Tüm hisseleri göster</button></div>
-  <div class="card ic"><p class="lbl">Navimod içgörüsü</p><div id="icgoru" style="font-size:15.5px;line-height:1.55"></div></div>
+  <div class="card ic" style="display:none"><p class="lbl">Navimod içgörüsü</p><div id="icgoru" style="font-size:15.5px;line-height:1.55"></div></div>
   <div class="card"><p class="lbl">Yaklaşan</p><div id="yak"></div></div>
   <p class="disc">Katkı = günlük getiri × gün başı ağırlık. Piyasa, sektör ve şirket payları her hissenin son 120 günlük piyasa ve sektör duyarlılığıyla hesaplanır; istatistiksel bir paylaştırmadır.</p>
  </div></section>
@@ -193,10 +193,10 @@ details.kod summary::-webkit-details-marker{display:none}details.kod summary:bef
   <h1 id="dBaslik"></h1>
   <p style="margin:6px 0 0" id="dOzet"></p>
   <div id="kismi"></div>
-  <div class="card"><p class="lbl" id="limLbl"></p><div id="lim"></div></div>
+  <div class="card"><p class="lbl" id="limLbl"></p><div id="lim"></div><p class="small" style="margin:8px 0 0">Referans değerler örnek profil tanımlarıdır; gerçek üründe kurumun kendi risk profili tanımları kullanılır.</p></div>
   <div class="card"><p class="lbl">Öne çıkanlar</p><div id="bulgu"></div></div>
   <div class="card"><p class="lbl">Sektör dağılımı</p><div id="sektor"></div><p class="small" style="margin:8px 0 0" id="cesit"></p></div>
-  <p class="disc">Seçilen günle biten son 6 ay, bugünkü ağırlıklarla. Geçmiş dalgalanma gelecekteki sonucu göstermez. Profil karşılaştırması betimseldir; kişiye özel uygunluk kararı veya tavsiye değildir.</p>
+  <p class="disc"><span id="dDonem"></span> Geçmiş dalgalanma gelecekteki sonucu göstermez. Profil karşılaştırması betimseldir; kişiye özel uygunluk kararı veya tavsiye değildir.</p>
  </div></section>
 </div>
 
@@ -663,35 +663,44 @@ function render(){
   document.getElementById('ayrMetin').textContent=G.ayrMetin;
   document.getElementById('ayrBar').innerHTML=AYR.map(([k,ad,c])=>`<div class="bar"><span>${ad}</span><div class="tr"><div class="f" style="left:0;width:${PY.ters.includes(k)?0:(YZ[k]||0)}%;background:${k==='sirket'?(G.p<0?'#c2410c':'#0f766e'):'#6b7280'}"></div></div><span class="v num">${PY.ters.includes(k)?'<span class="small">ters</span>':'%'+(YZ[k]||0)}</span></div>`).join('');
   const N=PV2[K.gun], top=G.kat.slice(0,3);
-  document.getElementById('nebel').innerHTML=esc(L.bulgu[G.nkod].metin.replace('{ilk_ad}',Motor.ve(top.map(x=>x.t))))+
-    '<div style="margin-top:6px">'+top.map(x=>{const e=N.h[x.t];return `<div class="drl"><b>${x.t}</b> <span class="num ${cls(x.k)}">${pp(x.k)} puan</span>${e.baslik?' · '+esc(e.baslik):''}</div>`;}).join('')+'</div>';
-  document.getElementById('piyasa').innerHTML=`<div style="margin-top:4px;padding-top:10px;border-top:1px solid var(--line)"><p class="lbl" style="margin:0 0 4px">Günün piyasası</p><b style="font-size:15px;color:var(--ink,#111)">${esc(N.piyasa.baslik)}</b><div style="font-size:14.5px;color:var(--ink,#111);margin-top:4px">${esc(N.piyasa.metin)}</div><div style="margin-top:6px">${esc(G.piyasa)}</div></div>`;
+  document.getElementById('nebel').innerHTML='<p class="lbl" style="margin:0 0 6px">Günü en çok etkileyen hisseler</p>'+top.map(x=>{const e=N.h[x.t];return `<button class="drv" data-t="${x.t}" type="button"><span class="tk">${x.t}</span><span class="ttl">${esc(e.baslik||(G.etk[x.t]&&G.etk[x.t].metin)||'')}</span><span class="v num ${cls(x.k)}">${pp(x.k)}<small>puan</small></span></button>`;}).join('');
+  document.querySelectorAll('#nebel .drv').forEach(b=>b.onclick=()=>{st.ac=b.dataset.t;render();document.querySelector(`#katki .kt[data-t="${b.dataset.t}"]`).scrollIntoView({behavior:'smooth',block:'center'});});
+  const piyKutu=()=>{const se=Object.entries(K.etf).filter(([e])=>e!=='SPY'&&e!=='QQQ').sort((a,b)=>a[1].gun-b[1].gun),z=se[0][1],g=se[se.length-1][1],
+    ad=x=>x.ad.replace(/ ETF$/,''),k=(l,b,v)=>`<div class="pk"><span>${l}</span>${b?`<b>${b}</b>`:''}<em class="num ${cls(v)}">${pct(v,2)}</em></div>`;
+    return `<div class="pkg">${k('Endeks','S&amp;P 500',K.spy_gun)}${k('Endeks','Nasdaq 100',K.etf.QQQ.gun)}${k('En güçlü sektör',ad(g),g.gun)}${k('En zayıf sektör',ad(z),z.gun)}</div>`;};
+  document.getElementById('piyasa').innerHTML=`<div style="margin-top:4px;padding-top:10px;border-top:1px solid var(--line)"><p class="lbl" style="margin:0 0 4px">Günün piyasası</p><b style="font-size:15px;color:var(--ink,#111)">${esc(N.piyasa.baslik)}</b><div style="font-size:14.5px;color:var(--ink,#111);margin-top:4px">${esc(N.piyasa.metin)}</div>${piyKutu()}</div>`;
   const goster=st.tum?G.kat:G.kat.slice(0,5), dig=G.kat.slice(goster.length), digT=dig.reduce((s,x)=>s+x.k,0);
   const det=x=>{const e=N.h[x.t];return `<div class="ktd">${e.guven?`<div class="row" style="margin-bottom:4px"><span class="small">${esc(e.iliski_tr||'Fiyat hareketi')}</span><span class="pill ${PILL[e.guven]}">${e.guven}</span></div>`:''}<div>${esc(e.ozet)}</div>${e.kaynak!=='ayristirma'&&ZM[e.zamanlama]?`<div class="small" style="margin-top:4px">${ZM[e.zamanlama](e.olay_zaman_tr)}</div>`:''}${e.kap_not?`<div class="small" style="margin-top:4px">${esc(e.kap_not)}</div>`:''}<ul>${e.kanit.map(k=>'<li>'+esc(k)+'</li>').join('')}</ul></div>`;};
-  document.getElementById('katki').innerHTML=goster.map(x=>`<div class="kt ${st.ac===x.t?'ac':''}" data-t="${x.t}" style="cursor:pointer" role="button" aria-expanded="${st.ac===x.t}"><div><b>${x.t}</b> <span class="small">${st.ac===x.t?'▾':'▸'}</span><div class="s">Ağırlık %${ag(x.w)}${N.h[x.t].baslik?' · '+esc(N.h[x.t].baslik):''}</div></div>
-   <div class="r num ${cls(x.r)}">${pct(x.r,1)}</div><div class="p num ${cls(x.k)}">${pp(x.k)}</div></div>${st.ac===x.t?det(x):''}`).join('')+
-   (dig.length?`<div class="kt"><div>Diğer ${dig.length} hisse</div><div></div><div class="p num ${cls(digT)}">${pp(digT)}</div></div>`:'');
+  document.getElementById('katki').innerHTML=goster.map(x=>`<div class="kt ${st.ac===x.t?'ac':''}" data-t="${x.t}" style="cursor:pointer" role="button" aria-expanded="${st.ac===x.t}"><div><b>${x.t}</b> <span class="small">${st.ac===x.t?'▾':'▸'}</span><div class="s">${N.h[x.t].baslik?esc(N.h[x.t].baslik):''}</div></div>
+   <div class="w num">%${ag(x.w)}</div><div class="r num ${cls(x.r)}">${pct(x.r,1)}</div><div class="p num ${cls(x.k)}">${pp(x.k)}</div></div>${st.ac===x.t?det(x):''}`).join('')+
+   (dig.length?`<div class="kt"><div>Diğer ${dig.length} hisse</div><div class="w num">%${ag(dig.reduce((s,x)=>s+x.w,0))}</div><div></div><div class="p num ${cls(digT)}">${pp(digT)}</div></div>`:'');
   document.querySelectorAll('#katki .kt[data-t]').forEach(r=>r.onclick=()=>{st.ac=st.ac===r.dataset.t?null:r.dataset.t;render();});
   document.getElementById('tumu').style.display=G.kat.length>5?'':'none';
   document.getElementById('tumu').textContent=st.tum?'Daha az göster':'Tüm hisseleri göster';
   document.getElementById('icgoru').textContent=G.icgoru.metin;
   document.getElementById('yak').innerHTML=G.yak.slice(0,4).map(x=>`<div class="row" style="padding:4px 0;font-size:14px"><b>${esc(x.ad)}</b><span class="small">${x.zaman}</span></div>`).join('')||'<div class="small">Önümüzdeki iki haftada kayıtlı olay yok.</div>';
   const UY={'Uyumlu':'uyumlu','Kısmen uyumlu':'kısmen uyumlu','Profil dışı':'dışında kalıyor'}[D.kart.uyum[1]];
-  document.getElementById('dLbl').textContent='Risk göstergeleri · son '+K.risk_gunler.length+' işlem günü (~6 ay) · '+Motor.tarihTR(K.gun)+' itibarıyla';
+  document.getElementById('dLbl').textContent='Risk göstergeleri';
+  document.getElementById('dDonem').textContent='Göstergeler '+Motor.tarihTR(K.gun)+' itibarıyla son '+K.risk_gunler.length+' işlem günü (~6 ay) için bugünkü ağırlıklarla hesaplanır.';
   const NOK=['vol','beta','dd','sek'].filter(k=>D.ok[k]).length;document.getElementById('dBaslik').textContent=`Risk göstergelerinin 4'ünden ${NOK} tanesi ${L0.ad} profil referansı içinde`;
   document.getElementById('dOzet').textContent=D.metin.ozet;
   document.getElementById('kismi').innerHTML=D.metin.kismi?`<div class="msg wrn">${esc(D.metin.kismi)}</div>`:'';
-  document.getElementById('limLbl').textContent=L0.ad+' profil referansları (örnek)';
-  document.getElementById('lim').innerHTML=[
-    ['Yıllık dalgalanma','%'+fmt(M.vol,1),'en fazla %'+L0.vol,D.ok.vol],['Beta (piyasaya duyarlılık)',fmt(M.beta),'en fazla '+fmt(L0.beta),D.ok.beta],
-    ['En büyük düşüş',pct(M.dd,1),'en fazla −%'+L0.dd,D.ok.dd],['Tek sektörün payı','%'+ag(D.sekW),'en fazla %'+L0.sek,D.ok.sek]]
-   .map(r=>`<div class="lim"><div>${r[0]}<div class="small">${r[2]}</div></div><b class="num">${r[1]}</b><span class="${r[3]?'ok':'no'}" title="${r[3]?'Referans içinde':'Referansın üzerinde'}">${r[3]?'✓':'✕'}</span></div>`).join('');
-  document.getElementById('bulgu').innerHTML=D.bulgular.map(b=>`<div class="fnd">${esc(b.metin)}</div>`).join('');
-  const sk=M.sek.slice(0,6), smx=Math.max(...sk.map(x=>x[1]));
-  document.getElementById('sektor').innerHTML=sk.map(([s,v])=>`<div class="hb"><span>${Motor.SEK_TR[s]||s}</span><div class="tr"><div class="f" style="width:${v/smx*100}%;${v>L0.sek?'background:#c2410c':''}"></div></div><span class="num" style="text-align:right">%${ag(v)}</span></div>`).join('')
-   +(M.sek.length>6?`<div class="small">ve ${M.sek.length-6} sektör daha</div>`:'');
+  document.getElementById('limLbl').textContent=L0.ad+' profille karşılaştırma';
+  const ipc=(t,tip)=>`<span class="ipc" tabindex="0" onclick="void 0">${t}<span class="tip" role="tooltip">${tip}</span></span>`;
+  const RT=v=>`${L0.ad} profil için üst referans: ${v}. Portföy değeri bunu aşmıyorsa ✓ gösterilir.`;
+  document.getElementById('lim').innerHTML=`<div class="lim limh"><div>Gösterge</div><div>Portföyünüz</div><div><span class="efr">Referans (en fazla)</span><span class="efh">En fazla</span></div><div>Durum</div></div>`+[
+    ['Yıllık dalgalanma','Portföy getirilerinin ne kadar oynak olduğu: son 6 ayın günlük getirilerinden hesaplanan, yıllığa çevrilmiş standart sapma. Düşük değer daha sakin bir portföy demektir.','%'+fmt(M.vol,1),'en fazla %'+L0.vol,D.ok.vol],
+    ['Beta','Portföyün piyasaya (S&amp;P 500) duyarlılığı. 1 piyasa kadar hareket demektir; 1’in üzeri piyasa yükselip düşerken portföyün daha fazla hareket ettiğini gösterir.',fmt(M.beta),'en fazla '+fmt(L0.beta),D.ok.beta],
+    ['En büyük düşüş','Son 6 ayda portföyün bir zirveden sonra gördüğü en derin kayıp.',pct(M.dd,1),'en fazla −%'+L0.dd,D.ok.dd],
+    ['Tek sektörün payı','Portföyde en ağır sektörün toplam ağırlığı. Yüksek pay, tek bir sektöre bağımlılığı artırır.','%'+ag(D.sekW),'en fazla %'+L0.sek,D.ok.sek]]
+   .map(r=>`<div class="lim"><div>${ipc(r[0],r[1])}</div><b class="num">${r[2]}</b><div class="num rf">${ipc(r[3].replace(/^en fazla /,'<span class="ef">en fazla </span>'),RT(r[3]))}</div><span class="${r[4]?'ok':'no'}" title="${r[4]?'Referans içinde':'Referansın üzerinde'}">${r[4]?'✓':'✕'}</span></div>`).join('');
+  const TBL=['D1-SEKTOR','D4-OYNAKLIK','D5-BETA','D6-DUSUS'],BUL=(['P-YOGUN','P-DENGE'].includes(G.icgoru.kod)?[{kod:G.icgoru.kod,metin:G.icgoru.metin}]:[]).concat(D.adaylar.filter(b=>!TBL.includes(b.kod)&&!(G.icgoru.kod==='P-YOGUN'&&b.kod==='D2-OYNAKLIK-YOGUN'))).slice(0,3);
+  document.getElementById('bulgu').innerHTML=BUL.map(b=>`<div class="fnd">${esc(b.metin)}</div>`).join('');
+  document.getElementById('bulgu').closest('.card').style.display=BUL.length?'':'none';
+  const sk=M.sek, smx=Math.max(...sk.map(x=>x[1]));
+  document.getElementById('sektor').innerHTML=sk.map(([s,v])=>`<div class="hb"><span>${Motor.SEK_TR[s]||s}</span><div class="tr"><div class="f" style="width:${v/smx*100}%;${v>L0.sek?'background:#c2410c':''}"></div></div><span class="num" style="text-align:right">%${ag(v)}</span></div>`).join('');
   document.getElementById('cesit').textContent=D.metin.cesit;
-  const kod=[G.bkod,'P-AYRISTIR',G.nkod,...(G.olay.length?['P-OLAY']:[]),G.icgoru.kod,'D-OZET','D-CESIT',...D.bulgular.map(b=>b.kod),...(D.metin.kismi?['C-KISMI']:[])];
+  const kod=[G.bkod,'P-AYRISTIR',G.nkod,...(G.olay.length?['P-OLAY']:[]),G.icgoru.kod,'D-OZET','D-CESIT',...BUL.map(b=>b.kod),...(D.metin.kismi?['C-KISMI']:[])];
   document.getElementById('hook').textContent=JSON.stringify({event:'portfolio_summary',date:K.gun,
     daily:{return_pct:+G.p.toFixed(2),sp500_pct:G.spy,headline_tr:G.baslik,
       attribution_pp:{market:+G.ayr.piyasa.toFixed(2),sector:+G.ayr.sektor.toFixed(2),company:+G.ayr.sirket.toFixed(2)},
@@ -700,7 +709,7 @@ function render(){
       market_story_tr:N.piyasa.baslik+'. '+N.piyasa.metin,
       drivers:G.kat.slice(0,5).map(x=>{const e=N.h[x.t];return {ticker:x.t,contribution_pp:+x.k.toFixed(2),cause_tr:e.baslik||null,relation:e.iliski||null,confidence:KONF[e.guven]||null,timing_vs_close:e.kaynak==='ayristirma'?null:e.zamanlama,source:{radar_v2:'web_research_v3',portfoy_v2:'web_research_v3',ayristirma:'attribution_only'}[e.kaynak]};})},
     review:{profile:st.profil,as_of:K.gun,reference_check:{within:['vol','beta','dd','sek'].filter(k=>D.ok[k]).length,of:4,observations:K.risk_gunler.length},volatility_pct:+M.vol.toFixed(2),beta:+M.beta.toFixed(2),max_drawdown_pct:+M.dd.toFixed(2),
-      findings:D.bulgular.map(b=>({code:b.kod,text_tr:b.metin}))},
+      findings:BUL.map(b=>({code:b.kod,text_tr:b.metin}))},
     finding_codes:kod,analysis_status:D.analysis_status,method_version:V.versiyon,library_version:V.library,disclaimer_id:'info_only_v1'},null,2);
 }
 document.getElementById('tumu').onclick=()=>{st.tum=!st.tum;render();};
