@@ -140,7 +140,7 @@ details.kod summary::-webkit-details-marker{display:none}details.kod summary:bef
  <p class="hx-lead">S&amp;P 100 hisseleri gün içinde izlenir. Belirlediğiniz eşiği aşan her hareketin muhtemel nedeni açıklanır, piyasa ve sektör payından ayrılır ve güven etiketiyle sunulur.</p>
  <div class="hx-kpi" id="kpiS" style="grid-template-columns:repeat(4,1fr)"><div><small>Uyarı (±%3 eşikte)</small><b>119</b><span>5 işlem günü</span></div><div><small>Güçlü / Orta neden</small><b>33</b><span>Güçlü 13 · Orta 20</span></div><div><small>Zayıf</small><b>30</b><span>olası neden düşük güvenle</span></div><div><small>Piyasa / sektör kaynaklı</small><b>56</b><span>hareketin çoğu piyasa veya sektörden</span></div></div>
 </div></header>
-<div class="hx-arac"><div class="oz">Eşik <b id="esikOz">±%3</b> · <span id="yonOz">yükseliş ve düşüş</span> · havuz <b>S&amp;P 100</b></div><button class="btn" id="ayarBtn" aria-expanded="false" aria-controls="ayarP">⚙ Ayarlar</button></div>
+<div class="hx-arac"><div class="oz">Eşik <b id="esikOz">±%3</b> · <span id="yonOz">yükseliş ve düşüş</span><span id="olgOz"></span> · havuz <b>S&amp;P 100</b></div><button class="btn" id="ayarBtn" aria-expanded="false" aria-controls="ayarP">⚙ Ayarlar</button></div>
 <div class="ayarp" id="ayarP"> <section id="e3"><p class="cap">Ayarlar</p><div class="tel">
   <h1>Hareket uyarıları</h1>
   <p class="lbl" style="margin-top:14px">Ne zaman uyarı alayım?</p>
@@ -149,6 +149,7 @@ details.kod summary::-webkit-details-marker{display:none}details.kod summary:bef
    <label class="opt" style="display:none"><div><b>Akıllı eşik</b><div class="small">Her hissenin normal günlük oynaklığına göre ayarlanır. Sakin bir hissede %2,5, oynak bir hissede %8 hareket uyarı tetikleyebilir.</div><div class="small" id="akAralik" style="color:var(--teal)"></div></div><input type="radio" name="mod" value="akilli"></label>
    <div class="opt" id="sabitSatir"><b>Eşik oranı</b><select id="esik" aria-label="Sabit eşik"></select></div>
    <div class="opt"><b>Yön</b><select id="yon" aria-label="Yön"><option value="iki">Yükseliş ve düşüş</option><option value="asagi">Yalnız düşüş</option><option value="yukari">Yalnız yükseliş</option></select></div>
+   <label class="opt"><div><b>Yalnız olağan dışı hareketler</b><div class="small">Hareket son 1 ayın ortalama günlük hareketinin ya da işlem hacmi olağan seviyesinin en az 2 katı olduğunda uyarı gönderilir.</div></div><input type="checkbox" id="olgF"></label>
   </div>
   <p class="lbl" style="margin-top:16px">Kapsam</p>
   <div class="card" style="margin-top:0">
@@ -700,7 +701,7 @@ function detay(u){
    ${u.drv?`<div class="small" style="margin-top:8px">${Motor.haberSaat(u.drv.t)} · Haber tonu ${pp(u.drv.ton,0)} (${tonAd(u.drv.ton)})</div>`:''}</div>`;
   s+=`<div class="card"><div class="row"><p class="lbl" style="margin:0">Açıklama güveni</p><span class="pill ${PILL[u.guven]}">${u.guven}</span></div><ul class="chk">${u.kanit.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>`;
   }
-  s+=payHTML;
+  s+=payHTML+olgKart(u);
   if(u.diger_ozet&&u.v2yok) s+=`<div class="card"><p class="lbl">Diğer gelişmeler</p><div style="font-size:14.5px">${esc(u.diger_ozet)}</div></div>`;
   if(yak.length) s+=`<div class="card"><p class="lbl">Yaklaşan</p>${yak.map(([a,b])=>`<div class="row" style="padding:3px 0;font-size:14px"><b>${a}</b><span class="small">${b}</span></div>`).join('')}</div>`;
   s+=`
@@ -722,17 +723,17 @@ function render(){
   document.getElementById('piyasaGun').innerHTML=Motor.tarihTR(K.gun)+' · S&amp;P 500 <b class="'+cls(K.spy_gun)+'">'+pct(K.spy_gun,1)+'</b> · Nasdaq 100 <b class="'+cls(K.etf.QQQ.gun)+'">'+pct(K.etf.QQQ.gun,1)+'</b>';
   const ak=ts.map(t=>U[t].akilli); document.getElementById('akAralik').textContent='Bu gün S&P 100\'de: ±%'+fmt(Math.min(...ak),1)+' – ±%'+fmt(Math.max(...ak),1);
   document.getElementById('sabitSatir').style.display=st.mod==='sabit'?'':'none';
-  document.getElementById('sayac').textContent=Motor.tarihTR(K.gun)+' · '+al.length+' uyarı · hareket büyüklüğüne göre';
+  document.getElementById('sayac').textContent=Motor.tarihTR(K.gun)+' · '+al.length+' uyarı'+olgSay(al)+' · hareket büyüklüğüne göre';
   if(!al.find(a=>a.t===st.sec)) st.sec=al.length?al.reduce((b,x)=>Math.abs(x.mv)>Math.abs(b.mv)?x:b).t:null;
   Lst.innerHTML=al.length?al.map(u=>`<button class="al ${u.t===st.sec?'on':''} ${u.drv?'':'dash'}" data-t="${u.t}">
      <div class="row"><span class="tk">${u.t}</span><span class="mv num ${cls(u.mv)}">${pct(u.mv,1)}</span></div>
      <div class="tx">${esc(u.bildirim)}</div>
-     <div class="row small"><span>${u.saat} ET · Güven: ${u.guven}</span></div></button>`).join('')
+     <div class="row small"><span>${u.saat} ET · Güven: ${u.guven}</span>${olgRozet(u)}</div></button>`).join('')
     :`<div class="empty"><b>Bugün eşiğinizi aşan hareket yok.</b><br>Bildirim gönderilmedi.</div>`;
   Lst.querySelectorAll('.al').forEach(b=>b.onclick=()=>{st.sec=b.dataset.t;render();if(innerWidth<720)document.getElementById('e2').scrollIntoView({behavior:'smooth'});});
   const u=al.find(x=>x.t===st.sec)||null;
   document.getElementById('push').innerHTML=u?`<div class="notif"><div class="ic">SW</div><div style="flex:1"><div class="row small"><span>Stock Watch</span><span>${u.saat}</span></div>
-    <div class="t">${u.t} ${pct(u.mv,1)} · eşiğiniz aşıldı</div><div class="b">${esc(u.bildirim)}</div></div></div>`
+    <div class="t">${u.t} ${pct(u.mv,1)} · eşiğiniz aşıldı</div><div class="b">${esc(u.bildirim)}</div>${olgBild(u)}</div></div>`
     :`<div class="notif"><div class="ic">SW</div><div class="b" style="align-self:center">Eşik aşımı yok, bildirim gönderilmez.</div></div>`;
   if(!u) document.getElementById('hook').textContent='// eşik aşımı yok: webhook gönderilmez';
   detay(u);
@@ -755,12 +756,51 @@ function kpiGuncelle(){
   const e=st.esik,es='±%'+Motor.fmt(e,e%1?1:0),yon={iki:'',asagi:' · yalnız düşüş',yukari:' · yalnız yükseliş'}[st.yon];
   const k=document.querySelectorAll('#kpiS>div');
   const yaz=(i,sm,b,sp)=>{k[i].querySelector('small').textContent=sm;k[i].querySelector('b').textContent=b;k[i].querySelector('span').textContent=sp;};
-  yaz(0,'Uyarı ('+es+' eşikte)',n,KA.gunler.length+' işlem günü'+yon);
+  yaz(0,'Uyarı ('+es+' eşikte)',n,KA.gunler.length+' işlem günü'+yon+(st.olg?' · olağan dışı':''));
   yaz(1,'Güçlü / Orta neden',c['Güçlü']+c['Orta'],'Güçlü '+c['Güçlü']+' · Orta '+c['Orta']);
   yaz(2,'Zayıf',c['Zayıf'],'olası neden düşük güvenle');
   yaz(3,'Piyasa / sektör kaynaklı',c['Piyasa kaynaklı']+c['Sektör kaynaklı'],'hareketin çoğu piyasa veya sektörden');
   document.getElementById('kpiS').dataset.diger=dig;
 }
 {const r0=render;render=function(){r0();kpiGuncelle();};kpiGuncelle();}
+</script>
+<script type="application/json" id="OLG">{"2026-12-04":{"AAPL":0.953,"ABBV":1.045,"ABT":1.367,"ACN":2.428,"ADBE":1.799,"AIG":1.271,"AMD":6.848,"AMGN":1.445,"AMT":1.127,"AMZN":2.038,"AVGO":4.23,"AXP":1.142,"BA":1.38,"BAC":1.233,"BNY":1.367,"BKNG":1.479,"BLK":1.454,"BMY":1.393,"C":1.59,"CAT":2.852,"CHTR":3.53,"CL":1.009,"CMCSA":1.161,"COF":1.186,"COP":1.325,"COST":0.971,"CRM":2.322,"CSCO":3.062,"CVS":1.81,"CVX":1.081,"DE":1.962,"DHR":1.344,"DIS":1.406,"DOW":1.785,"DUK":0.604,"EMR":2.007,"EXC":0.695,"F":1.56,"FDX":1.534,"GD":1.183,"GE":1.869,"GILD":1.187,"GM":2.012,"GOOG":2.051,"GOOGL":2.172,"GS":2.175,"HD":1.061,"HON":1.707,"IBM":2.069,"INTC":5.15,"JNJ":1.281,"JPM":1.318,"KHC":1.524,"KO":0.8,"LIN":0.951,"LLY":1.522,"LMT":1.665,"LOW":1.102,"MA":1.102,"MCD":1.027,"MDLZ":0.71,"MDT":1.132,"MET":1.288,"META":2.456,"MMM":1.113,"MO":1.12,"MRK":1.319,"MS":1.947,"MSFT":1.537,"NEE":0.619,"NFLX":1.626,"NKE":2.543,"NVDA":5.258,"ORCL":3.784,"PEP":1.028,"PFE":0.966,"PG":0.785,"PM":1.608,"PYPL":1.79,"QCOM":3.482,"RTX":1.346,"SBUX":1.403,"SCHW":1.02,"SO":0.797,"SPG":0.846,"T":0.895,"TGT":1.553,"TMO":1.632,"TMUS":1.272,"TSLA":3.282,"TXN":4.13,"UNH":2.237,"UNP":1.302,"UPS":1.581,"USB":1.307,"V":1.161,"VZ":0.719,"WFC":1.141,"WMT":0.945,"XOM":1.09},"2026-12-07":{"AAPL":0.893,"ABBV":0.997,"ABT":1.365,"ACN":2.551,"ADBE":1.775,"AIG":1.266,"AMD":6.37,"AMGN":1.337,"AMT":1.267,"AMZN":2.016,"AVGO":4.1,"AXP":1.09,"BA":1.368,"BAC":1.1,"BNY":1.261,"BKNG":1.505,"BLK":1.289,"BMY":1.45,"C":1.383,"CAT":2.614,"CHTR":3.322,"CL":1.035,"CMCSA":1.229,"COF":1.196,"COP":1.277,"COST":0.919,"CRM":2.294,"CSCO":2.703,"CVS":1.77,"CVX":0.991,"DE":1.9,"DHR":1.252,"DIS":1.337,"DOW":1.693,"DUK":0.61,"EMR":1.857,"EXC":0.678,"F":1.791,"FDX":1.352,"GD":1.105,"GE":1.684,"GILD":1.081,"GM":2.019,"GOOG":2.061,"GOOGL":2.17,"GS":1.99,"HD":1.009,"HON":1.527,"IBM":2.006,"INTC":4.987,"JNJ":1.284,"JPM":1.158,"KHC":1.594,"KO":0.84,"LIN":0.922,"LLY":1.46,"LMT":1.582,"LOW":1.085,"MA":0.988,"MCD":1.052,"MDLZ":0.676,"MDT":1.181,"MET":1.136,"META":2.281,"MMM":0.978,"MO":1.232,"MRK":1.268,"MS":1.76,"MSFT":1.536,"NEE":0.611,"NFLX":1.711,"NKE":2.608,"NVDA":5.191,"ORCL":3.906,"PEP":1.024,"PFE":0.914,"PG":0.797,"PM":1.44,"PYPL":1.723,"QCOM":3.206,"RTX":1.201,"SBUX":1.24,"SCHW":1.015,"SO":0.802,"SPG":0.846,"T":0.893,"TGT":1.422,"TMO":1.512,"TMUS":1.237,"TSLA":2.905,"TXN":3.807,"UNH":2.081,"UNP":1.163,"UPS":1.44,"USB":1.22,"V":1.007,"VZ":0.826,"WFC":1.017,"WMT":0.914,"XOM":0.996},"2026-12-08":{"AAPL":0.919,"ABBV":0.945,"ABT":1.335,"ACN":2.629,"ADBE":1.714,"AIG":1.141,"AMD":6.034,"AMGN":1.375,"AMT":1.162,"AMZN":2.013,"AVGO":4.175,"AXP":1.04,"BA":1.471,"BAC":1.084,"BNY":1.342,"BKNG":1.321,"BLK":1.304,"BMY":1.384,"C":1.415,"CAT":2.763,"CHTR":3.336,"CL":0.948,"CMCSA":1.262,"COF":1.165,"COP":1.294,"COST":0.896,"CRM":2.101,"CSCO":2.654,"CVS":1.746,"CVX":0.988,"DE":1.904,"DHR":1.18,"DIS":1.429,"DOW":1.719,"DUK":0.518,"EMR":1.961,"EXC":0.579,"F":1.822,"FDX":1.446,"GD":1.134,"GE":1.608,"GILD":1.105,"GM":1.844,"GOOG":2.072,"GOOGL":2.18,"GS":2.084,"HD":0.983,"HON":1.479,"IBM":2.008,"INTC":4.83,"JNJ":1.219,"JPM":1.161,"KHC":1.485,"KO":0.871,"LIN":0.927,"LLY":1.429,"LMT":1.575,"LOW":1.154,"MA":1.011,"MCD":1.034,"MDLZ":0.622,"MDT":1.04,"MET":1.087,"META":2.446,"MMM":0.935,"MO":1.142,"MRK":1.315,"MS":1.808,"MSFT":1.587,"NEE":0.56,"NFLX":1.636,"NKE":2.569,"NVDA":5.338,"ORCL":4.001,"PEP":0.988,"PFE":0.914,"PG":0.771,"PM":1.399,"PYPL":1.729,"QCOM":3.119,"RTX":1.215,"SBUX":1.212,"SCHW":1.029,"SO":0.765,"SPG":0.841,"T":0.871,"TGT":1.46,"TMO":1.403,"TMUS":1.221,"TSLA":3.208,"TXN":3.929,"UNH":2.08,"UNP":1.083,"UPS":1.443,"USB":1.245,"V":1.034,"VZ":0.806,"WFC":1.043,"WMT":0.864,"XOM":0.982},"2026-12-09":{"AAPL":0.867,"ABBV":0.934,"ABT":1.365,"ACN":2.591,"ADBE":1.803,"AIG":1.035,"AMD":5.481,"AMGN":1.325,"AMT":1.209,"AMZN":1.942,"AVGO":3.752,"AXP":1.012,"BA":1.477,"BAC":0.97,"BNY":1.345,"BKNG":1.321,"BLK":1.176,"BMY":1.584,"C":1.375,"CAT":2.404,"CHTR":3.774,"CL":0.892,"CMCSA":1.668,"COF":1.127,"COP":1.255,"COST":0.887,"CRM":2.159,"CSCO":2.683,"CVS":1.692,"CVX":0.954,"DE":1.825,"DHR":1.124,"DIS":1.331,"DOW":1.718,"DUK":0.561,"EMR":1.772,"EXC":0.642,"F":1.939,"FDX":1.29,"GD":1.08,"GE":1.451,"GILD":1.079,"GM":1.68,"GOOG":2.1,"GOOGL":2.176,"GS":1.876,"HD":0.891,"HON":1.309,"IBM":2.323,"INTC":4.582,"JNJ":1.116,"JPM":1.099,"KHC":1.515,"KO":0.889,"LIN":0.919,"LLY":1.233,"LMT":1.425,"LOW":1.051,"MA":1.009,"MCD":0.959,"MDLZ":0.634,"MDT":1.014,"MET":0.943,"META":2.263,"MMM":0.853,"MO":1.14,"MRK":1.273,"MS":1.686,"MSFT":1.648,"NEE":0.649,"NFLX":1.632,"NKE":2.433,"NVDA":5.164,"ORCL":3.967,"PEP":0.99,"PFE":0.921,"PG":0.693,"PM":1.287,"PYPL":1.727,"QCOM":2.956,"RTX":1.047,"SBUX":1.054,"SCHW":1.127,"SO":0.709,"SPG":0.744,"T":0.853,"TGT":1.366,"TMO":1.243,"TMUS":1.117,"TSLA":2.98,"TXN":3.628,"UNH":2.081,"UNP":1.054,"UPS":1.388,"USB":1.131,"V":1.074,"VZ":0.797,"WFC":0.978,"WMT":0.876,"XOM":0.966},"2026-12-10":{"AAPL":0.863,"ABBV":0.937,"ABT":1.481,"ACN":2.673,"ADBE":2.071,"AIG":0.898,"AMD":5.638,"AMGN":1.333,"AMT":1.278,"AMZN":1.898,"AVGO":3.627,"AXP":1.03,"BA":1.495,"BAC":0.968,"BNY":1.5,"BKNG":1.331,"BLK":1.166,"BMY":1.554,"C":1.398,"CAT":2.387,"CHTR":3.348,"CL":0.909,"CMCSA":1.647,"COF":1.128,"COP":1.235,"COST":0.907,"CRM":2.36,"CSCO":2.814,"CVS":1.498,"CVX":0.944,"DE":1.885,"DHR":1.206,"DIS":1.33,"DOW":1.663,"DUK":0.564,"EMR":1.731,"EXC":0.649,"F":2.004,"FDX":1.292,"GD":1.038,"GE":1.585,"GILD":1.037,"GM":1.663,"GOOG":2.106,"GOOGL":2.196,"GS":1.921,"HD":0.889,"HON":1.382,"IBM":2.366,"INTC":4.677,"JNJ":1.115,"JPM":1.117,"KHC":1.616,"KO":0.893,"LIN":0.932,"LLY":1.212,"LMT":1.306,"LOW":1.153,"MA":0.988,"MCD":0.961,"MDLZ":0.662,"MDT":0.993,"MET":0.93,"META":2.33,"MMM":0.865,"MO":1.128,"MRK":1.315,"MS":1.674,"MSFT":1.739,"NEE":0.642,"NFLX":1.624,"NKE":2.409,"NVDA":5.013,"ORCL":4.0,"PEP":0.951,"PFE":0.958,"PG":0.698,"PM":1.285,"PYPL":1.649,"QCOM":3.039,"RTX":0.996,"SBUX":1.05,"SCHW":1.151,"SO":0.745,"SPG":0.733,"T":0.948,"TGT":1.331,"TMO":1.345,"TMUS":1.173,"TSLA":3.168,"TXN":3.703,"UNH":2.013,"UNP":1.01,"UPS":1.416,"USB":1.169,"V":1.085,"VZ":0.841,"WFC":0.966,"WMT":0.873,"XOM":0.976}}</script>
+<style>
+.olgR{display:inline-block;font-size:11px;font-weight:700;color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.olgS .x{font-size:13.5px;border-radius:999px;padding:3px 10px;background:#f1f5f9;color:#475569;white-space:nowrap}
+.olgS .x.on{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;font-weight:700}
+.olgS{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.olgS:first-of-type{border-top:0}
+.olgS .x{font-size:13.5px;padding:3px 10px}
+.pill.olg{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}
+</style>
+<script>
+const OLG=J('OLG'),OLG_K=2;
+function olg(a){
+  const o=(OLG[K.gun]||{})[a.t],hk=U[a.t].hk,v=hk&&hk[a.i]!=null?hk[a.i]:null,x=o?Math.abs(a.mv)/o:null;
+  const hx=x!=null&&x>=OLG_K,hv=v!=null&&v>=OLG_K;return {o,x,v,hx,hv,ok:hx||hv};
+}
+const kat=v=>v==null?'–':v>10?'10× üzeri':Motor.fmt(v,1)+'×';
+const katS=v=>v>10?"10'un üzerinde katı":Motor.fmt(v,1)+' katı';
+const olgEt=m=>[m.hx?'Hareket '+kat(m.x):'',m.hv?'Hacim '+kat(m.v):''].filter(Boolean).join(' · ');
+function olgRozet(u){const m=olg(u);if(!m.ok)return '';
+  return `<span class="olgR" title="Olağan dışı: son 1 ayın ortalama günlük hareketine ve olağan işlem hacmine göre">⚡ ${olgEt(m)}</span>`;}
+function olgBild(u){const m=olg(u);if(!m.ok)return '';
+  const p=[];if(m.hx)p.push('hareket son 1 ayın ortalamasının '+katS(m.x));if(m.hv)p.push('işlem hacmi olağanın '+katS(m.v));
+  return `<div class="b" style="margin-top:4px;font-weight:600">⚡ Olağan dışı: ${p.join(', ')}.</div>`;}
+function olgSay(al){if(st.olg)return '';const n=al.filter(a=>olg(a).ok).length;return n?' · '+n+' olağan dışı':'';}
+function olgKart(u){const m=olg(u);
+  const pre=u.iliski==='bilanco'?'Bilanço sonrası hareket':'Hareket';
+  const cm=m.ok?`${pre}, son 1 ayın ortalama günlük hareketinin ${katS(m.x)}; işlem hacmi ${u.saat} ET itibarıyla olağan seviyenin ${katS(m.v)}.`
+    :'Hareket ve işlem hacmi son 1 ayın olağan aralığında; ikisi de 2 katın altında.';
+  return `<div class="card"><div class="row"><p class="lbl" style="margin:0">Olağan dışılık</p><span class="pill ${m.ok?'olg':'gri'}">${m.ok?'⚡ Olağan dışı':'Olağan aralıkta'}</span></div>
+   <div style="font-size:14.5px;margin:6px 0 4px">${cm}</div>
+   <div class="olgS"><div><b>Hareket</b><div class="small">Eşik anında ${Motor.pct(u.mv,1)} · son 1 ayın ortalama günlük hareketi %${Motor.fmt(m.o,1)}</div></div><span class="x ${m.hx?'on':''}">${kat(m.x)}</span></div>
+   <div class="olgS"><div><b>İşlem hacmi</b><div class="small">${u.saat} ET'ye kadar · son 20 günün aynı saatine göre</div></div><span class="x ${m.hv?'on':''}">${kat(m.v)}</span></div>
+   <div class="small" style="margin-top:6px">Hareket ya da hacim en az 2 katsa olağan dışı sayılır. Bu ölçüm açıklamanın güvenini etkilemez.${u.i===0?' Açılıştaki ilk 15 dakikada hacim doğal olarak dalgalıdır.':''}</div></div>`;}
+{const u0=Motor.uyarilar;Motor.uyarilar=(P,s)=>{const r=u0(P,s);return s&&s.olg?r.filter(a=>olg(a).ok):r;};}
+st.olg=false;
+document.getElementById('olgF').onchange=e=>{st.olg=e.target.checked;document.getElementById('olgOz').textContent=st.olg?' · yalnız olağan dışı':'';render();};
+render();
 </script>
 </body></html>
